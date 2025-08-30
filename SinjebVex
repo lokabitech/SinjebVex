@@ -1,0 +1,87 @@
+
+if game.CoreGui:FindFirstChild("SinjebVexUI") then
+    game.CoreGui.SinjebVexUI:Destroy()
+end
+
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SinjebVexUI"
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 250, 0, 200)
+Frame.Position = UDim2.new(0.05, 0, 0.2, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.BackgroundTransparency = 0.2
+Frame.Active = true
+Frame.Draggable = true
+Frame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Text = "SinjebVex"
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+Title.TextScaled = true
+Title.Font = Enum.Font.SourceSansBold
+Title.Parent = Frame
+
+
+local bountyWon = Instance.new("TextLabel", Frame)
+bountyWon.Position = UDim2.new(0, 0, 0, 50)
+bountyWon.Size = UDim2.new(1, 0, 0, 30)
+bountyWon.BackgroundTransparency = 1
+bountyWon.TextColor3 = Color3.fromRGB(0, 255, 0)
+bountyWon.TextScaled = true
+bountyWon.Text = "Bounty Won: 0"
+
+local bountyLost = Instance.new("TextLabel", Frame)
+bountyLost.Position = UDim2.new(0, 0, 0, 80)
+bountyLost.Size = UDim2.new(1, 0, 0, 30)
+bountyLost.BackgroundTransparency = 1
+bountyLost.TextColor3 = Color3.fromRGB(255, 0, 0)
+bountyLost.TextScaled = true
+bountyLost.Text = "Bounty Lost: 0"
+
+
+local buttonFrame = Instance.new("Frame", Frame)
+buttonFrame.Position = UDim2.new(0,0,0,120)
+buttonFrame.Size = UDim2.new(1,0,0,70)
+buttonFrame.BackgroundTransparency = 1
+
+local layout = Instance.new("UIListLayout", buttonFrame)
+layout.FillDirection = Enum.FillDirection.Horizontal
+layout.Padding = UDim.new(0,5)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function createButton(name, callback)
+	local btn = Instance.new("TextButton", buttonFrame)
+	btn.Size = UDim2.new(0,70,0,40)
+	btn.Text = name
+	btn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+	btn.TextColor3 = Color3.fromRGB(255,255,255)
+	btn.Font = Enum.Font.SourceSansBold
+	btn.TextScaled = true
+	btn.MouseButton1Click:Connect(callback)
+end
+
+
+createButton("Skill 1", function()
+	print("Skill 1 Activated!")
+end)
+
+createButton("Skill 2", function()
+	print("Skill 2 Activated!")
+end)
+
+createButton("Skill 3", function()
+	print("Skill 3 Activated!")
+end)
+
+
+local won = 0
+local lost = 0
+game:GetService("RunService").Stepped:Connect(function()
+	bountyWon.Text = "Bounty Won: "..won
+	bountyLost.Text = "Bounty Lost: "..lost
+end)
